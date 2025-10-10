@@ -14,7 +14,6 @@
     <Label text="Full Name:"/>
     <TextField fx:id="nameField" promptText="Enter student name" maxWidth="260"/>
 
-
     <Label text="Programming Language:"/>
     <TextField fx:id="languageField" promptText="Enter primary language" maxWidth="260"/>
 

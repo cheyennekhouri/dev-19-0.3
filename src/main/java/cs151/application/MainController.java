@@ -16,6 +16,7 @@ public class MainController {
         if (popUp != null) popUp.setText("Welcome to KnowledgeTrack Homepage!");
     }
 
+    //navigates to profile
     @FXML
     protected void onNavigateButtonClick(ActionEvent event) {
         try {
@@ -32,6 +33,7 @@ public class MainController {
         }
     }
 
+    //navigates to homepage
     @FXML
     private void goBackToHome(ActionEvent event) {
         try {
@@ -48,6 +50,7 @@ public class MainController {
         }
     }
 
+    //navigates to saved languages table
     @FXML
     protected void programmingLanguagesTable(ActionEvent event){
         try {
@@ -56,7 +59,7 @@ public class MainController {
                     FXMLLoader.load(getClass().getResource("/cs151/application/program_table.fxml")),
                     400, 300
             );
-            stage.setTitle("Programming Languages Table");
+            stage.setTitle("View Saved Languages");
             stage.setScene(scene);
             stage.show();
         } catch (Exception e) {
