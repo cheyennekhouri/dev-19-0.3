@@ -10,6 +10,6 @@
     <Label fx:id="popUp2" text="Welcome!" />
     <Label fx:id="popUp3" text="" />
 
-    <Button text="Navigating to Programming Languages"
+    <Button text="Navigate to Programming Languages"
             onAction="#onNavigateButtonClick"/>
 </VBox>

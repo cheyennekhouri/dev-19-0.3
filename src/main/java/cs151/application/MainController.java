@@ -47,4 +47,20 @@ public class MainController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    protected void programmingLanguagesTable(ActionEvent event){
+        try {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(
+                    FXMLLoader.load(getClass().getResource("/cs151/application/program_table.fxml")),
+                    400, 300
+            );
+            stage.setTitle("Programming Languages Table");
+            stage.setScene(scene);
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

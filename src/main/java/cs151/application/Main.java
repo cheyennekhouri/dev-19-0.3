@@ -3,6 +3,10 @@ package cs151.application;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -10,7 +14,6 @@ import java.io.IOException;
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-
 
         //displays popup with button to launch app
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("hello-view.fxml"));
@@ -25,7 +28,6 @@ public class Main extends Application {
         stage.setTitle("Navigate to Programming Languages Tab");
         stage.setScene(scene1);
         stage.show();
-
 
     }
 

@@ -5,7 +5,7 @@
 1. Sean Reece Calantoc:
 2. Kanishka Yadav:
 3. Hoang Khang Pham:
-3. Cheyenne Khouri:
+3. Cheyenne Khouri: Programming languages table
 
 
 # Any other instruction that users need to know:
