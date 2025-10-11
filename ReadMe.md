@@ -3,7 +3,7 @@
 
 # who did what:
 1. Sean Reece Calantoc:
-2. Kanishka Yadav:
+2. Kanishka Yadav: Modified Programming Languages class in cs151.application package
 3. Hoang Khang Pham:
 3. Cheyenne Khouri: Programming languages table
 
