@@ -1,21 +1,29 @@
 package cs151.application;
 
 public class ProgrammingLanguages {
-    private String program;
-
+    private String fullName;
+    private String programmingLanguage;
+    // constructor
     public ProgrammingLanguages(){
-        this.program = "";
+        this.fullName = "";
+        this.programmingLanguage = "";
     }
-
-    public ProgrammingLanguages(String program){
-        this.program = program;
+    public ProgrammingLanguages(String fullName,String programmingLanguage){
+        setFullName(fullName);
+        setProgrammingLanguage(programmingLanguage);
     }
-
-    public String getProgram() {
-        return program;
+    // getters and setters for full name
+    public String getFullName(){
+        return fullName;
     }
-
-    public void setProgram(String program) {
-        this.program = program;
+    public void setFullName(String fullName){
+        this.fullName = fullName;
+    }
+    // getters and setters for programming language
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
+    }
+    public void setProgrammingLanguage(String programmingLanguage) {
+        this.programmingLanguage = programmingLanguage;
     }
 }
