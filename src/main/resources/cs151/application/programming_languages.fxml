@@ -18,9 +18,9 @@
     <TextField fx:id="languageField" promptText="Enter primary language" maxWidth="260"/>
 
     <HBox spacing="10" alignment="CENTER">
-        <Button text="Programming Languages Table" onAction="#programmingLanguagesTable"/>
-        <Button text="Save" />
+        <Button text="Save" onAction="#onSave"/>
         <Button text="Edit" />
+        <Button text="View Saved Languages" onAction="#programmingLanguagesTable"/>
         <Button text="Back to Home" onAction="#goBackToHome"/>
     </HBox>
 </VBox>
