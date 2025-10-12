@@ -7,9 +7,30 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
+import javafx.scene.control.TextField;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.beans.property.SimpleStringProperty;
+
 public class MainController {
     @FXML private Label popUp;
     @FXML private Label popUp2;
+    @FXML private TextField nameField;
+    @FXML private TextField languageField;
+    @FXML private TableView<String> tableView;
+    @FXML private TableColumn<String, String> programmingLang;
+
+    private static final ObservableList<String> LANGS = FXCollections.observableArrayList();
+    @FXML
+    private void initialize() {
+        if (tableView != null && programmingLang != null) {
+            programmingLang.setCellValueFactory(data -> new SimpleStringProperty(data.getValue()));
+            tableView.setItems(LANGS);
+        }
+    }
 
     @FXML
     protected void onHelloButtonClick() {
@@ -64,6 +85,20 @@ public class MainController {
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void onSave() {
+        if (languageField != null) {
+            String lang = languageField.getText();
+            if (lang != null) {
+                lang = lang.trim();
+                if (!lang.isEmpty() && !LANGS.contains(lang)) {
+                    LANGS.add(lang);
+                }
+                languageField.clear();
+            }
         }
     }
 }
