@@ -5,30 +5,32 @@ import javafx.scene.control.Label;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import javafx.scene.control.TextField;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class MainController {
     @FXML private Label popUp;
-    @FXML private Label popUp2;
     @FXML private TextField nameField;
     @FXML private TextField languageField;
-    @FXML private TableView<String> tableView;
-    @FXML private TableColumn<String, String> programmingLang;
 
-    private static final ObservableList<String> LANGS = FXCollections.observableArrayList();
+    @FXML private TableView<ProgrammingLanguages> tableView;
+    @FXML private TableColumn<ProgrammingLanguages, String> nameCol;
+    @FXML private TableColumn<ProgrammingLanguages, String> langCol;
+
     @FXML
     private void initialize() {
-        if (tableView != null && programmingLang != null) {
-            programmingLang.setCellValueFactory(data -> new SimpleStringProperty(data.getValue()));
-            tableView.setItems(LANGS);
+        if (tableView != null) {
+            nameCol.setCellValueFactory(new PropertyValueFactory<>("fullName"));
+            langCol.setCellValueFactory(new PropertyValueFactory<>("programmingLanguage"));
+            tableView.setItems(DataStore.getList());
+            nameCol.prefWidthProperty().bind(tableView.widthProperty().multiply(0.5));
+            langCol.prefWidthProperty().bind(tableView.widthProperty().multiply(0.5));
         }
     }
 
@@ -37,68 +39,39 @@ public class MainController {
         if (popUp != null) popUp.setText("Welcome to KnowledgeTrack Homepage!");
     }
 
-    //navigates to profile
     @FXML
-    protected void onNavigateButtonClick(ActionEvent event) {
-        try {
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(
-                    FXMLLoader.load(getClass().getResource("/cs151/application/programming_languages.fxml")),
-                    640, 420
-            );
-            stage.setTitle("Define Programming Languages");
-            stage.setScene(scene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    protected void onNavigateButtonClick(ActionEvent event) { swapScene(event, "/cs151/application/programming_languages.fxml", 640, 420, "Define Programming Languages"); }
 
-    //navigates to homepage
     @FXML
-    private void goBackToHome(ActionEvent event) {
-        try {
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(
-                    FXMLLoader.load(getClass().getResource("/cs151/application/hello-view.fxml")),
-                    320, 240
-            );
-            stage.setTitle("KnowledgeTrack Home");
-            stage.setScene(scene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    private void goBackToHome(ActionEvent event) { swapScene(event, "/cs151/application/hello-view.fxml", 320, 240, "KnowledgeTrack Home"); }
 
-    //navigates to saved languages table
     @FXML
     protected void programmingLanguagesTable(ActionEvent event){
-        try {
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(
-                    FXMLLoader.load(getClass().getResource("/cs151/application/program_table.fxml")),
-                    400, 300
-            );
-            stage.setTitle("View Saved Languages");
-            stage.setScene(scene);
-            stage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        swapScene(event, "/cs151/application/program_table.fxml", 400, 300, "View Saved Languages");
     }
 
     @FXML
     private void onSave() {
-        if (languageField != null) {
-            String lang = languageField.getText();
-            if (lang != null) {
-                lang = lang.trim();
-                if (!lang.isEmpty() && !LANGS.contains(lang)) {
-                    LANGS.add(lang);
-                }
-                languageField.clear();
-            }
+        if (nameField == null || languageField == null) return;
+        String name = nameField.getText() == null ? "" : nameField.getText().trim();
+        String lang  = languageField.getText() == null ? "" : languageField.getText().trim();
+        if (!name.isEmpty() && !lang.isEmpty()) {
+            DataStore.getList().add(new ProgrammingLanguages(name, lang));
+            DataStore.save();
+            nameField.clear();
+            languageField.clear();
+        }
+    }
+
+    private void swapScene(ActionEvent event, String fxml, int w, int h, String title) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(fxml));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setTitle(title);
+            stage.setScene(new Scene(root, w, h));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
