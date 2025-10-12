@@ -23,4 +23,5 @@
         <Button text="View Saved Languages" onAction="#programmingLanguagesTable"/>
         <Button text="Back to Home" onAction="#goBackToHome"/>
     </HBox>
+
 </VBox>

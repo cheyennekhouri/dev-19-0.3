@@ -18,7 +18,6 @@
                 <TableColumn fx:id="langCol" text="Programming Language" prefWidth="280.0"/>
             </columns>
         </TableView>
-
         <Button text="Back to Profile" onAction="#onNavigateButtonClick"/>
     </VBox>
 </AnchorPane>

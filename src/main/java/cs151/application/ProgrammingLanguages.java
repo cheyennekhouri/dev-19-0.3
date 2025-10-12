@@ -28,7 +28,7 @@ public class ProgrammingLanguages implements Comparable<ProgrammingLanguages> {
     public void setProgrammingLanguage(String programmingLanguage) {
         this.programmingLanguage = programmingLanguage;
     }
-    //compare languages to sort properly
+    //compare languages to sort
     @Override
     public int compareTo(ProgrammingLanguages other){
         return this.programmingLanguage.compareToIgnoreCase(other.programmingLanguage);

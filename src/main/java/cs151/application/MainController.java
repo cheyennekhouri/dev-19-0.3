@@ -60,7 +60,7 @@ public class MainController {
     protected void programmingLanguagesTable(ActionEvent event){
         swapScene(event, "/cs151/application/program_table.fxml", 400, 300, "Saved Languages");
     }
-
+    //saves user input
     @FXML
     private void onSave() {
         if (nameField == null || languageField == null) return;
